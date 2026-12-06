@@ -145,7 +145,12 @@ const normalizeVideoInfo = (info: RawVideoInfoWithFallbacks, fallbackUrl: string
 
 const execMetadata = async (url: string, args: string[], signal?: AbortSignal): Promise<string> => {
   try {
-    return await runYtDlpMetadataCommand(ytdlpManager.getPath(), args, signal)
+    return await runYtDlpMetadataCommand(
+      ytdlpManager.getPath(),
+      args,
+      signal,
+      ytdlpManager.getSpawnEnv()
+    )
   } catch (error) {
     logger.error('Failed to fetch metadata for:', url, error)
     throw error

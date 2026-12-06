@@ -1,7 +1,11 @@
+import i18n from 'i18next'
 import { atom } from 'jotai'
 import type { VideoInfo } from '../../../shared/types'
 import { ipcServices } from '../lib/ipc'
 import { createVideoInfoRequestCoordinator } from './video-request-coordinator'
+
+/** Links delivered before the home composer is mounted. */
+export const pendingDownloadLinksAtom = atom<{ url: string; playlist: boolean }[]>([])
 
 // Current video info being prepared for download
 export const currentVideoInfoAtom = atom<VideoInfo | null>(null)
@@ -44,7 +48,7 @@ export const fetchVideoInfoAtom = atom(null, async (_get, set, url: string) => {
       set(currentVideoInfoSourceUrlAtom, url)
       return
     }
-    set(videoInfoErrorAtom, result.error || 'Failed to fetch video info')
+    set(videoInfoErrorAtom, result.error || i18n.t('errors.fetchInfoFailed'))
   } catch (error) {
     if (!videoInfoRequestCoordinator.isCurrentRequest(requestId)) {
       return

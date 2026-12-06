@@ -4,7 +4,12 @@ import { Input } from '@renderer/components/ui/input'
 import { Label } from '@renderer/components/ui/label'
 import { TabItem, Tabs, TabsList } from '@renderer/components/ui/tabs'
 import { cn } from '@renderer/lib/utils'
-import type { OneClickQualityPreset, PlaylistInfo } from '@shared/types'
+import {
+  DESKTOP_DOWNLOAD_TYPES,
+  type DesktopDownloadType,
+  type OneClickQualityPreset,
+  type PlaylistInfo
+} from '@shared/types'
 import { DownloadQualitySelect } from '@vidbee/ui/components/ui/download-quality-select'
 import { Loader2, Settings2 } from 'lucide-react'
 import type { Dispatch, ReactNode, SetStateAction } from 'react'
@@ -18,7 +23,7 @@ interface PlaylistDownloadProps {
   playlistBusy: boolean
   selectedPlaylistEntries: PlaylistInfo['entries']
   selectedEntryIds: Set<string>
-  downloadType: 'video' | 'audio'
+  downloadType: DesktopDownloadType
   downloadTypeId: string
   qualityId: string
   quality: OneClickQualityPreset
@@ -29,7 +34,7 @@ interface PlaylistDownloadProps {
   setSelectedEntryIds: Dispatch<SetStateAction<Set<string>>>
   setStartIndex: Dispatch<SetStateAction<string>>
   setEndIndex: Dispatch<SetStateAction<string>>
-  setDownloadType: Dispatch<SetStateAction<'video' | 'audio'>>
+  setDownloadType: Dispatch<SetStateAction<DesktopDownloadType>>
   setQuality: Dispatch<SetStateAction<OneClickQualityPreset>>
   onAdvancedOpenChange: (open: boolean) => void
 }
@@ -133,13 +138,19 @@ export function PlaylistDownload({
 
           <div className="flex flex-wrap items-center gap-1.5">
             <Tabs
-              onValueChange={(value) => setDownloadType(value as 'video' | 'audio')}
+              onValueChange={(value) => {
+                const type = DESKTOP_DOWNLOAD_TYPES.find((option) => option === value)
+                if (type) {
+                  setDownloadType(type)
+                }
+              }}
               size="compact"
               value={downloadType}
             >
               <TabsList className="rounded-md [&>div]:rounded-md" id={downloadTypeId}>
                 <TabItem label={t('download.video')} value="video" />
                 <TabItem label={t('download.audio')} value="audio" />
+                <TabItem label={t('advancedOptions.subtitles')} value="subtitles" />
               </TabsList>
             </Tabs>
 
@@ -162,18 +173,25 @@ export function PlaylistDownload({
           </div>
 
           {advancedOptionsOpen && (
-            <div className="grid grid-cols-3 gap-2 rounded-md bg-muted/40 p-3">
-              <div className="min-w-0 space-y-1">
-                <Label className="font-medium text-muted-foreground text-xs" htmlFor={qualityId}>
-                  {t('settings.oneClickQuality')}
-                </Label>
-                <DownloadQualitySelect
-                  disabled={playlistBusy}
-                  id={qualityId}
-                  onValueChange={setQuality}
-                  value={quality}
-                />
-              </div>
+            <div
+              className={cn(
+                'grid gap-2 rounded-md bg-muted/40 p-3',
+                downloadType === 'subtitles' ? 'grid-cols-2' : 'grid-cols-3'
+              )}
+            >
+              {downloadType !== 'subtitles' && (
+                <div className="min-w-0 space-y-1">
+                  <Label className="font-medium text-muted-foreground text-xs" htmlFor={qualityId}>
+                    {t('settings.oneClickQuality')}
+                  </Label>
+                  <DownloadQualitySelect
+                    disabled={playlistBusy}
+                    id={qualityId}
+                    onValueChange={setQuality}
+                    value={quality}
+                  />
+                </div>
+              )}
               <div className="min-w-0 space-y-1">
                 <Label
                   className="font-medium text-muted-foreground text-xs"
