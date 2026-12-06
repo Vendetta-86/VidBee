@@ -14,6 +14,11 @@ import { useDownloadTransfer } from "@vidbee/ui/components/ui/download-transfer"
 import { IngestDropOverlay } from "@vidbee/ui/components/ui/ingest-drop-overlay";
 import { Input } from "@vidbee/ui/components/ui/input";
 import { Label } from "@vidbee/ui/components/ui/label";
+import {
+	createMetadataRequestCoordinator,
+	hasDownloadableFormats,
+	hasPlaylistEntries,
+} from "@vidbee/ui/lib/download-metadata";
 import { useAddUrlInteraction } from "@vidbee/ui/lib/use-add-url-interaction";
 import { useHomeIngest } from "@vidbee/ui/lib/use-home-ingest";
 import { FolderOpen, Loader2 } from "lucide-react";
