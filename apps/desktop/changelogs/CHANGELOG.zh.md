@@ -24,6 +24,10 @@
 
 ## [Unreleased]
 
+## [v2.6.2-vendetta.1](https://github.com/Vendetta-86/VidBee/releases/tag/v2.6.2-vendetta.1) - 2026-12-12
+
+- 修复桌面首页右侧重复显示且被挤压裁切的下载输入面板。
+
 ## [v2.6.1-vendetta.1](https://github.com/Vendetta-86/VidBee/releases/tag/v2.6.1-vendetta.1) - 2026-12-12
 
 - 修复桌面窗口以过窄尺寸重新打开时，导航和页面内容被挤压的问题；会自动恢复到可用尺寸。

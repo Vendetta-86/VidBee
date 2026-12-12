@@ -24,6 +24,10 @@ For full release notes, see [GitHub Releases](https://github.com/nexmoe/VidBee/r
 
 ## [Unreleased]
 
+## [v2.6.2-vendetta.1](https://github.com/Vendetta-86/VidBee/releases/tag/v2.6.2-vendetta.1) - 2026-12-12
+
+- Fixes an extra download composer appearing as a clipped panel on the right side of the desktop Home screen.
+
 ## [v2.6.1-vendetta.1](https://github.com/Vendetta-86/VidBee/releases/tag/v2.6.1-vendetta.1) - 2026-12-12
 
 - Desktop windows now reopen at a usable size instead of squeezing the navigation and page content into a narrow strip.

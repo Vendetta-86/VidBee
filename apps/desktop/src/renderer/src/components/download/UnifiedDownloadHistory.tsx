@@ -74,7 +74,6 @@ import { takePlaybackSessionAtom } from '../../store/transcript-playback'
 import { addPlaybackPlaylistItemsAtom } from '../../store/transcript-playlist'
 import { transcriptMapAtom } from '../../store/transcripts'
 import { ScrollArea } from '../ui/scroll-area'
-import { DownloadDialog } from './DownloadDialog'
 import { DownloadHistoryMasonryList } from './DownloadHistoryMasonryList'
 import { DownloadHistoryVirtualList } from './DownloadHistoryVirtualList'
 import { DownloadSelectionContextMenuItems } from './DownloadSelectionContextMenuItems'
@@ -722,7 +721,6 @@ export function UnifiedDownloadHistory({
                   </DropdownMenuRadioGroup>
                 </DropdownMenuContent>
               </DropdownMenu>
-              <DownloadDialog />
             </div>
           }
           activeFilter={platformFilter}
