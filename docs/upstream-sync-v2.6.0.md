@@ -21,4 +21,4 @@ Date / 日期: 2026-12-06
 
 - `pnpm run check` passed; one existing React hook warning remains in `TranscriptCaptionsPane.tsx`.
 - Fourteen focused YouTube cookie, metadata isolation, subtitle sidecar, and filename tests passed.
-- Fork release workflow remains to be run for `v2.6.0-vendetta.1`.
+- Fork release `v2.6.0-vendetta.1` was published on 2026-12-12 after Windows, macOS, and Linux builds passed.

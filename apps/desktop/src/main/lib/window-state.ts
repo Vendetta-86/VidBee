@@ -12,6 +12,8 @@ interface WindowState {
 }
 
 const DEFAULT_WINDOW_STATE: WindowState = { width: 1200, height: 800, maximized: false }
+export const MIN_WINDOW_WIDTH = 900
+export const MIN_WINDOW_HEIGHT = 600
 let store: ElectronStore<WindowState> | undefined
 
 /** Return the window-state store in the active desktop profile. */
@@ -29,7 +31,11 @@ export const getMainWindowState = (): WindowState => {
   try {
     const { width, height, maximized } = getWindowStateStore().store
     if (Number.isSafeInteger(width) && width > 0 && Number.isSafeInteger(height) && height > 0) {
-      return { width, height, maximized: maximized === true }
+      return {
+        width: Math.max(width, MIN_WINDOW_WIDTH),
+        height: Math.max(height, MIN_WINDOW_HEIGHT),
+        maximized: maximized === true
+      }
     }
   } catch (error) {
     log.warn('Failed to load main window state:', error)

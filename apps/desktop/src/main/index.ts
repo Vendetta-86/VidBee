@@ -65,7 +65,12 @@ import {
   startIdleMinimalModelFill,
   subscribeTranscriptBroadcasts
 } from './lib/transcript-host'
-import { getMainWindowState, rememberMainWindowState } from './lib/window-state'
+import {
+  getMainWindowState,
+  MIN_WINDOW_HEIGHT,
+  MIN_WINDOW_WIDTH,
+  rememberMainWindowState
+} from './lib/window-state'
 import { initializeYtDlpKernelService, stopYtDlpKernelService } from './lib/ytdlp-kernel-host'
 import { startExtensionApiServer, stopExtensionApiServer } from './local-api'
 import { isPortableMode } from './portable'
@@ -542,6 +547,8 @@ export function createWindow(): void {
   const { maximized, ...windowSize } = getMainWindowState()
   const windowOptions: BrowserWindowConstructorOptions = {
     ...windowSize,
+    minWidth: MIN_WINDOW_WIDTH,
+    minHeight: MIN_WINDOW_HEIGHT,
     show: false,
     autoHideMenuBar: true,
     icon: appIcon, // Set application icon
