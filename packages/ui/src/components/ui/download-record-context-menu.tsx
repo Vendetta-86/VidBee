@@ -1,4 +1,15 @@
-import { Copy, File, FolderOpen, ListPlus, Pause, Play, RotateCw, Trash2, X } from 'lucide-react'
+import {
+  Copy,
+  File,
+  FolderOpen,
+  ListPlus,
+  Pause,
+  Play,
+  RotateCw,
+  ScrollText,
+  Trash2,
+  X
+} from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ContextMenuItem, ContextMenuSeparator } from './context-menu'
@@ -13,6 +24,7 @@ export interface DownloadRecordContextMenuItemsProps {
   canResumeDownload: boolean
   canRetry: boolean
   canShowOpenFolder: boolean
+  canViewLogs?: boolean
   extraItems?: ReactNode
   isInProgressStatus: boolean
   onAddToPlaylist?: () => void
@@ -23,6 +35,7 @@ export interface DownloadRecordContextMenuItemsProps {
   onDeleteRecord: () => void
   onOpenFile: () => void
   onOpenFolder: () => void
+  onViewLogs?: () => void
   onPause: () => void
   onResume: () => void
   onRetry: () => void
@@ -47,6 +60,7 @@ export function DownloadRecordContextMenuItems({
   canResumeDownload,
   canRetry,
   canShowOpenFolder,
+  canViewLogs = false,
   extraItems,
   isInProgressStatus,
   onAddToPlaylist,
@@ -57,6 +71,7 @@ export function DownloadRecordContextMenuItems({
   onDeleteRecord,
   onOpenFile,
   onOpenFolder,
+  onViewLogs,
   onPause,
   onResume,
   onRetry,
@@ -86,6 +101,12 @@ export function DownloadRecordContextMenuItems({
         <ContextMenuItem onClick={onTranscriptRetry}>
           <RotateCw className="h-4 w-4" />
           {t('transcript.retry')}
+        </ContextMenuItem>
+      ) : null}
+      {canViewLogs && onViewLogs ? (
+        <ContextMenuItem onClick={onViewLogs}>
+          <ScrollText className="h-4 w-4" />
+          {t('download.viewLogs')}
         </ContextMenuItem>
       ) : null}
       {showOpenFolder || showCopyToClipboard ? <ContextMenuSeparator /> : null}

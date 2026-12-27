@@ -17,6 +17,20 @@ export const filterFormatsByType = <T extends VideoFormat>(
 
 const getFileSize = (format: VideoFormat): number => format.filesize ?? format.filesizeApprox ?? 0
 
+export const getFormatSizeBytes = (
+  format: Pick<VideoFormat, 'filesize' | 'filesizeApprox' | 'tbr'>,
+  duration?: number
+): number => {
+  const reportedSize = format.filesize || format.filesizeApprox
+  if (reportedSize && reportedSize > 0) {
+    return reportedSize
+  }
+  if (typeof format.tbr !== 'number' || format.tbr <= 0 || !duration || duration <= 0) {
+    return 0
+  }
+  return Math.round((format.tbr * 1000 * duration) / 8)
+}
+
 const compareVideoQuality = (a: VideoFormat, b: VideoFormat): number =>
   (b.height ?? 0) - (a.height ?? 0) ||
   (b.fps ?? 0) - (a.fps ?? 0) ||

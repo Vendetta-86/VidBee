@@ -1672,6 +1672,7 @@ export function DownloadItem({
             canResumeDownload={canResumeDownload}
             canRetry={canRetry}
             canShowOpenFolder={showOpenFolderAction}
+            canViewLogs={canShowSheet}
             isInProgressStatus={isInProgressStatus}
             onAddToPlaylist={handleAddToPlaylist}
             onCancel={() => {
@@ -1707,6 +1708,7 @@ export function DownloadItem({
             onTranscriptRetry={() => {
               void handleRetryTranscription()
             }}
+            onViewLogs={openLogsSheet}
             showTranscriptRetry={canRetryTranscription}
           />
         )}

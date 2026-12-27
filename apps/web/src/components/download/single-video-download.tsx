@@ -2,6 +2,7 @@ import type { VideoFormat, VideoInfo } from "@vidbee/downloader-core";
 import { pickPreferredAudioFormatId } from "@vidbee/downloader-core/audio-format-preferences";
 import {
 	filterFormatsByType,
+	getFormatSizeBytes,
 	getDisplayFormats,
 } from "@vidbee/downloader-core/format-presentation";
 import { Button } from "@vidbee/ui/components/ui/button";
@@ -87,6 +88,7 @@ const getCodecShortName = (codec?: string): string => {
 
 interface FormatListProps {
 	formats: VideoFormat[];
+	duration?: number;
 	type: "video" | "audio";
 	codec?: string;
 	selectedFormat: string;
@@ -97,6 +99,7 @@ interface FormatListProps {
 
 const FormatList = ({
 	formats,
+	duration,
 	type,
 	codec,
 	selectedFormat,
@@ -307,7 +310,7 @@ const FormatList = ({
 						? formatVideoDetail(format)
 						: formatAudioDetail(format);
 				const language = format.language?.trim();
-				const sizeLabel = formatSize(format.filesize || format.filesizeApprox);
+				const sizeLabel = formatSize(getFormatSizeBytes(format, duration));
 				const isSelected = selectedFormat === format.formatId;
 
 				return (
@@ -802,6 +805,7 @@ export function SingleVideoDownload({
 						<ScrollArea className="mt-2 max-h-72 flex-1 overflow-y-auto">
 							<FormatList
 								codec={selectedCodec}
+								duration={videoInfo?.duration}
 								formats={filteredFormats}
 								onFormatChange={(formatId) =>
 									onStateChange(

@@ -24,6 +24,11 @@ For full release notes, see [GitHub Releases](https://github.com/nexmoe/VidBee/r
 
 ## [Unreleased]
 
+## [v2.6.3-vendetta.1](https://github.com/Vendetta-86/VidBee/releases/tag/v2.6.3-vendetta.1) - 2026-12-13
+
+- Keeps fallback downloads at or below the selected resolution and prefers the selected video container.
+- Restores estimated file sizes when format metadata omits a size, and adds completed-task logs to the context menu.
+
 ## [v2.6.2-vendetta.1](https://github.com/Vendetta-86/VidBee/releases/tag/v2.6.2-vendetta.1) - 2026-12-12
 
 - Fixes an extra download composer appearing as a clipped panel on the right side of the desktop Home screen.

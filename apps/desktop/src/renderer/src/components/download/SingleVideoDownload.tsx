@@ -12,6 +12,7 @@ import {
 import { TabItem, Tabs, TabsList } from '@renderer/components/ui/tabs'
 import { cn } from '@renderer/lib/utils'
 import type { OneClickQualityPreset, VideoFormat, VideoInfo } from '@shared/types'
+import { getFormatSizeBytes } from '@vidbee/downloader-core/format-presentation'
 import { TimeRangeOptions } from '@vidbee/ui/components/ui/time-range-options'
 import { useAtom } from 'jotai'
 import { ExternalLink, Loader2, Settings2 } from 'lucide-react'
@@ -78,6 +79,7 @@ const getCodecShortName = (codec?: string): string => {
 
 interface FormatListProps {
   formats: VideoFormat[]
+  duration?: number
   type: 'video' | 'audio'
   codec?: string
   selectedFormat: string
@@ -85,7 +87,14 @@ interface FormatListProps {
 }
 
 /** Render the selectable quality list for the current container/codec filters. */
-const FormatList = ({ formats, type, codec, selectedFormat, onFormatChange }: FormatListProps) => {
+const FormatList = ({
+  formats,
+  duration,
+  type,
+  codec,
+  selectedFormat,
+  onFormatChange
+}: FormatListProps) => {
   const { t } = useTranslation()
   const [settings] = useAtom(settingsAtom)
   const [videoFormats, setVideoFormats] = useState<VideoFormat[]>([])
@@ -273,7 +282,16 @@ const FormatList = ({ formats, type, codec, selectedFormat, onFormatChange }: Fo
           type === 'video' ? formatVideoQuality(format) : formatAudioQuality(format)
         const detailLabel = type === 'video' ? formatVideoDetail(format) : formatAudioDetail(format)
         const language = format.language?.trim()
-        const sizeLabel = formatSize(format.filesize || format.filesize_approx)
+        const sizeLabel = formatSize(
+          getFormatSizeBytes(
+            {
+              filesize: format.filesize,
+              filesizeApprox: format.filesize_approx,
+              tbr: format.tbr
+            },
+            duration
+          )
+        )
         const isSelected = selectedFormat === format.format_id
 
         return (
@@ -660,6 +678,7 @@ export function SingleVideoDownload({
           <div className="max-h-64 overflow-y-auto">
             <FormatList
               codec={selectedCodec}
+              duration={videoInfo?.duration}
               formats={filteredFormats}
               onFormatChange={(formatId) =>
                 onStateChange(

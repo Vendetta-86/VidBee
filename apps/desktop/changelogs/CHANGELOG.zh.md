@@ -24,6 +24,11 @@
 
 ## [Unreleased]
 
+## [v2.6.3-vendetta.1](https://github.com/Vendetta-86/VidBee/releases/tag/v2.6.3-vendetta.1) - 2026-12-13
+
+- 所选格式不可用时，回退画质不会高于所选分辨率，并优先保留视频容器。
+- 恢复格式信息缺少大小时的估算显示，并为已完成任务补上日志查看入口。
+
 ## [v2.6.2-vendetta.1](https://github.com/Vendetta-86/VidBee/releases/tag/v2.6.2-vendetta.1) - 2026-12-12
 
 - 修复桌面首页右侧重复显示且被挤压裁切的下载输入面板。
