@@ -24,6 +24,10 @@
 
 ## [Unreleased]
 
+## [v2.6.4-vendetta.1](https://github.com/Vendetta-86/VidBee/releases/tag/v2.6.4-vendetta.1) - 2026-12-27
+
+- 修复下载流程忽略所选视频/音频格式和时间范围的问题。
+
 ## [v2.6.3-vendetta.1](https://github.com/Vendetta-86/VidBee/releases/tag/v2.6.3-vendetta.1) - 2026-12-13
 
 - 所选格式不可用时，回退画质不会高于所选分辨率，并优先保留视频容器。

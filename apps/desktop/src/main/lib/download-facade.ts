@@ -96,11 +96,15 @@ const buildSubtitleTaskOptions = (settings: AppSettings, format = 'srt') => ({
 
 const buildTaskInput = (id: string, options: DownloadOptions): TaskInput => {
   const settings = settingsManager.getAll()
+  const subtitleOnly = options.type === 'subtitles'
+  const transcribeFromUrl = options.type === 'audio' && options.transcribeFromUrl === true
   const runtimeSettings = {
     ...toSharedSettings(settings),
     ...(options.runtimeSettings ?? {})
   }
-  const downloadPath = options.customDownloadPath?.trim() || settings.downloadPath || ''
+  const downloadPath =
+    options.customDownloadPath?.trim() ||
+    (subtitleOnly ? path.join(settings.downloadPath, 'Exports') : settings.downloadPath || '')
   return {
     url: options.url,
     kind: options.type,
@@ -114,13 +118,28 @@ const buildTaskInput = (id: string, options: DownloadOptions): TaskInput => {
     options: {
       type: options.type,
       customDownloadPath: options.customDownloadPath || downloadPath,
-      customFilenameTemplate: options.customFilenameTemplate,
-      containerFormat: options.containerFormat,
-      // Snapshot the runtime download settings (cookies, proxy, embed flags) at
-      // enqueue time. Without these the task-queue executor falls back to empty
-      // defaults, so cookie-gated sites (e.g. Bilibili) fail with HTTP 412 and
-      // embed/proxy preferences are silently ignored.
-      settings: runtimeSettings,
+      ...(subtitleOnly
+        ? buildSubtitleTaskOptions(settings, options.format)
+        : {
+            format: options.format,
+            audioFormat: options.audioFormat,
+            audioFormatIds: options.audioFormatIds,
+            startTime: options.startTime,
+            endTime: options.endTime,
+            customFilenameTemplate: options.customFilenameTemplate,
+            containerFormat: options.containerFormat,
+            // Snapshot the runtime download settings (cookies, proxy, embed
+            // flags) at enqueue time.
+            settings: runtimeSettings
+          }),
+      ...(transcribeFromUrl && {
+        transcribeFromUrl: true,
+        format: 'bestaudio/best',
+        languages: buildSubtitleTaskOptions(settings).languages,
+        transcriptSkills: readTranscriptWorkflowSkills(options.transcriptSkills),
+        subtitleDownloadPath: path.join(settings.downloadPath, 'Exports'),
+        settings: { ...runtimeSettings, downloadSubtitles: false }
+      }),
       // Renderer hint: stash original client id for diagnostics; not used
       // for correlation (the kernel id is canonical).
       clientId: id,

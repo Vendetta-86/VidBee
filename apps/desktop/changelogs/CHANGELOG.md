@@ -24,6 +24,10 @@ For full release notes, see [GitHub Releases](https://github.com/nexmoe/VidBee/r
 
 ## [Unreleased]
 
+## [v2.6.4-vendetta.1](https://github.com/Vendetta-86/VidBee/releases/tag/v2.6.4-vendetta.1) - 2026-12-27
+
+- Fixes downloads ignoring the selected video/audio format and time range.
+
 ## [v2.6.3-vendetta.1](https://github.com/Vendetta-86/VidBee/releases/tag/v2.6.3-vendetta.1) - 2026-12-13
 
 - Keeps fallback downloads at or below the selected resolution and prefers the selected video container.
